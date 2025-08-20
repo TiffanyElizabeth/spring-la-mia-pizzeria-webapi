@@ -1,7 +1,6 @@
 package exercises.spring_la_mia_pizzeria_webapi.controller;
 
 import exercises.spring_la_mia_pizzeria_webapi.model.*;
-import exercises.spring_la_mia_pizzeria_webapi.repository.*;
 import exercises.spring_la_mia_pizzeria_webapi.service.PromoCodeService;
 
 import org.springframework.beans.factory.annotation.Autowired;

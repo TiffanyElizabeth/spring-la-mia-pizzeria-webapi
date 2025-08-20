@@ -2,7 +2,6 @@ package exercises.spring_la_mia_pizzeria_webapi.controller;
 
 import exercises.spring_la_mia_pizzeria_webapi.model.Pizza;
 import exercises.spring_la_mia_pizzeria_webapi.model.PromoCode;
-import exercises.spring_la_mia_pizzeria_webapi.repository.IngredientRepository;
 import exercises.spring_la_mia_pizzeria_webapi.service.IngredientService;
 import exercises.spring_la_mia_pizzeria_webapi.service.PizzaService;
 import exercises.spring_la_mia_pizzeria_webapi.service.PromoCodeService;
