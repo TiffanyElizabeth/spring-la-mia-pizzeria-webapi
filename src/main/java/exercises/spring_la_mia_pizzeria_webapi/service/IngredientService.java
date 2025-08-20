@@ -1,0 +1,52 @@
+package exercises.spring_la_mia_pizzeria_webapi.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import exercises.spring_la_mia_pizzeria_webapi.model.Ingredient;
+import exercises.spring_la_mia_pizzeria_webapi.model.Pizza;
+import exercises.spring_la_mia_pizzeria_webapi.repository.IngredientRepository;
+
+public class IngredientService {
+    @Autowired
+    private IngredientRepository ingredientRepository;
+
+    public List<Ingredient> findAll() {
+        return ingredientRepository.findAll();
+    }
+
+    public Ingredient getById(Integer id) {
+        return ingredientRepository.findById(id).get();
+    }
+
+    public List<Ingredient> findByNameContaining(String name) {
+        return ingredientRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public Ingredient create(Ingredient ingredient) {
+        return ingredientRepository.save(ingredient);
+    }
+
+    public Ingredient update(Ingredient ingredient) {
+        return ingredientRepository.save(ingredient);
+    }
+
+    public void delete(Ingredient ingredientToDelete) {
+        for (Pizza pizza : ingredientToDelete.getPizzas()) {
+            pizza.getIngredients().remove(ingredientToDelete);
+        }
+
+        ingredientRepository.delete(ingredientToDelete);
+    }
+
+    public void deleteById(Integer id) {
+        Ingredient ingredientToDelete = getById(id);
+
+        for (Pizza pizza : ingredientToDelete.getPizzas()) {
+            pizza.getIngredients().remove(ingredientToDelete);
+        }
+
+        ingredientRepository.delete(ingredientToDelete);
+    }
+}

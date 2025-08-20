@@ -3,8 +3,9 @@ package exercises.spring_la_mia_pizzeria_webapi.controller;
 import exercises.spring_la_mia_pizzeria_webapi.model.Pizza;
 import exercises.spring_la_mia_pizzeria_webapi.model.PromoCode;
 import exercises.spring_la_mia_pizzeria_webapi.repository.IngredientRepository;
-import exercises.spring_la_mia_pizzeria_webapi.repository.PizzaRepository;
-import exercises.spring_la_mia_pizzeria_webapi.repository.PromoCodeRepository;
+import exercises.spring_la_mia_pizzeria_webapi.service.IngredientService;
+import exercises.spring_la_mia_pizzeria_webapi.service.PizzaService;
+import exercises.spring_la_mia_pizzeria_webapi.service.PromoCodeService;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,17 +25,17 @@ import org.springframework.validation.BindingResult;
 public class PizzaController {
 
     @Autowired
-    private PizzaRepository pizzaRepository;
+    private PizzaService pizzaService;
 
     @Autowired
-    private PromoCodeRepository promoCodeRepository;
+    private PromoCodeService promoCodeService;
 
     @Autowired
-    private IngredientRepository ingredientRepository;
+    private IngredientService ingredientService;
 
     @GetMapping
     public String index(Model model) {
-        List<Pizza> pizzas = pizzaRepository.findAll(); // SELECT * FROM `pizzas` and give me a list of pizza objects
+        List<Pizza> pizzas = pizzaService.findAll(); // SELECT * FROM `pizzas` and give me a list of pizza objects
         model.addAttribute("pizzas", pizzas);
         model.addAttribute("hasPizzas", !pizzas.isEmpty());
         return "pizzas/index";
@@ -43,13 +44,13 @@ public class PizzaController {
 
     @GetMapping("/{id}")
     public String show(@PathVariable("id") Integer id, Model model) {
-        model.addAttribute("pizza", pizzaRepository.findById(id).get());
+        model.addAttribute("pizza", pizzaService.getById(id));
         return "pizzas/detail";
     }
 
     @GetMapping("/searchByName")
     public String searchByName(@RequestParam(name = "name") String name, Model model) {
-        List<Pizza> pizzas = pizzaRepository.findByNameContainingIgnoreCase(name);
+        List<Pizza> pizzas = pizzaService.findByName(name);
         model.addAttribute("pizzas", pizzas);
         model.addAttribute("hasPizzas", !pizzas.isEmpty());
         return "pizzas/index";
@@ -58,37 +59,37 @@ public class PizzaController {
     @GetMapping("/create")
     public String create(Model model) {
         model.addAttribute("pizza", new Pizza());
-        model.addAttribute("ingredients", ingredientRepository.findAll());
+        model.addAttribute("ingredients", ingredientService.findAll());
         return "pizzas/create";
     }
 
     @PostMapping("/create")
     public String store(@Valid @ModelAttribute("pizza") Pizza formPizza, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            model.addAttribute("ingredients", ingredientRepository.findAll());
+            model.addAttribute("ingredients", ingredientService.findAll());
             return "pizzas/create";
         }
 
-        pizzaRepository.save(formPizza);
+        pizzaService.create(formPizza);
 
         return "redirect:/pizzas";
     }
 
     @GetMapping("/edit/{id}")
     public String edit(@PathVariable Integer id, Model model) {
-        model.addAttribute("pizza", pizzaRepository.findById(id).get());
-        model.addAttribute("ingredients", ingredientRepository.findAll());
+        model.addAttribute("pizza", pizzaService.getById(id));
+        model.addAttribute("ingredients", ingredientService.findAll());
         return "pizzas/edit";
     }
 
     @PostMapping("/edit/{id}")
     public String update(@Valid @ModelAttribute("pizza") Pizza formPizza, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            model.addAttribute("ingredients", ingredientRepository.findAll());
+            model.addAttribute("ingredients", ingredientService.findAll());
             return "pizzas/edit";
         }
 
-        pizzaRepository.save(formPizza);
+        pizzaService.update(formPizza);
 
         return "redirect:/pizzas";
     }
@@ -96,20 +97,20 @@ public class PizzaController {
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable Integer id) {
 
-        Pizza pizza = pizzaRepository.findById(id).get();
+        Pizza pizza = pizzaService.getById(id);
 
         for (PromoCode promoCodeToDelete : pizza.getPromoCodes()) {
-            promoCodeRepository.delete(promoCodeToDelete);
+            promoCodeService.delete(promoCodeToDelete);
         }
 
-        pizzaRepository.delete(pizza);
+        pizzaService.delete(pizza);
         return "redirect:/pizzas";
     }
 
     @GetMapping("/{id}/promo")
     public String promo(@PathVariable Integer id, Model model) {
         PromoCode promoCode = new PromoCode();
-        promoCode.setPizza(pizzaRepository.findById(id).get());
+        promoCode.setPizza(pizzaService.getById(id));
 
         model.addAttribute("promoCode", promoCode);
         return "promo_codes/create";

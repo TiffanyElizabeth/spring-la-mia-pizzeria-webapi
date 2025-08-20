@@ -2,6 +2,7 @@ package exercises.spring_la_mia_pizzeria_webapi.controller;
 
 import exercises.spring_la_mia_pizzeria_webapi.model.*;
 import exercises.spring_la_mia_pizzeria_webapi.repository.*;
+import exercises.spring_la_mia_pizzeria_webapi.service.IngredientService;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +22,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class IngredientController {
 
     @Autowired
-    private IngredientRepository ingredientRepository;
+    private IngredientService ingredientService;
 
     @GetMapping
     public String index(Model model) {
-        List<Ingredient> ingredients = ingredientRepository.findAll();
+        List<Ingredient> ingredients = ingredientService.findAll();
         model.addAttribute("ingredient", ingredients);
         model.addAttribute("hasIngredients", !ingredients.isEmpty());
         return "ingredients/index";
@@ -33,7 +34,7 @@ public class IngredientController {
 
     @GetMapping("/searchByName")
     public String searchbyName(@RequestParam(name = "name") String name, Model model) {
-        List<Ingredient> ingredients = ingredientRepository.findByNameContainingIgnoreCase(name);
+        List<Ingredient> ingredients = ingredientService.findByNameContaining(name);
         model.addAttribute("ingredient", ingredients);
         model.addAttribute("hasIngredients", !ingredients.isEmpty());
         return "ingredients/index";
@@ -52,14 +53,14 @@ public class IngredientController {
             return "ingredients/create";
         }
 
-        ingredientRepository.save(formIngredient);
+        ingredientService.create(formIngredient);
 
         return "redirect:/ingredients";
     }
 
     @GetMapping("/edit/{id}")
     public String edit(@PathVariable Integer id, Model model) {
-        model.addAttribute("ingredient", ingredientRepository.findById(id).get());
+        model.addAttribute("ingredient", ingredientService.getById(id));
         model.addAttribute("edit", true);
         return "ingredients/create";
     }
@@ -71,20 +72,20 @@ public class IngredientController {
             return "ingredients/create";
         }
 
-        ingredientRepository.save(formIngredient);
+        ingredientService.update(formIngredient);
 
         return "redirect:/ingredients";
     }
 
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable Integer id) {
-        Ingredient ingredientToDelete = ingredientRepository.findById(id).get();
+        Ingredient ingredientToDelete = ingredientService.getById(id);
 
         for (Pizza pizza : ingredientToDelete.getPizzas()) {
             pizza.getIngredients().remove(ingredientToDelete);
         }
 
-        // ingredientRepository.delete(ingredient);
+        ingredientService.delete(ingredientToDelete);
 
         return "redirect:/ingredients";
     }

@@ -1,0 +1,33 @@
+package exercises.spring_la_mia_pizzeria_webapi.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import exercises.spring_la_mia_pizzeria_webapi.model.PromoCode;
+import exercises.spring_la_mia_pizzeria_webapi.repository.PromoCodeRepository;
+
+public class PromoCodeService {
+    @Autowired
+    private PromoCodeRepository promoCodeRepository;
+
+    public PromoCode getById(Integer id) {
+        return promoCodeRepository.findById(id).get();
+    }
+
+    public PromoCode create(PromoCode promoCode) {
+        return promoCodeRepository.save(promoCode);
+    }
+
+    public PromoCode update(PromoCode promoCode) {
+        return promoCodeRepository.save(promoCode);
+    }
+
+    public void delete(PromoCode promoCode) {
+        promoCodeRepository.delete(promoCode);
+    }
+
+    public void deleteById(Integer id) {
+        PromoCode promoCode = getById(id);
+        promoCodeRepository.delete(promoCode);
+    }
+
+}
