@@ -3,11 +3,13 @@ package exercises.spring_la_mia_pizzeria_webapi.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import exercises.spring_la_mia_pizzeria_webapi.model.Ingredient;
 import exercises.spring_la_mia_pizzeria_webapi.model.Pizza;
 import exercises.spring_la_mia_pizzeria_webapi.repository.IngredientRepository;
 
+@Service
 public class IngredientService {
     @Autowired
     private IngredientRepository ingredientRepository;

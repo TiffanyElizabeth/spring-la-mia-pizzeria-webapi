@@ -1,10 +1,12 @@
 package exercises.spring_la_mia_pizzeria_webapi.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import exercises.spring_la_mia_pizzeria_webapi.model.PromoCode;
 import exercises.spring_la_mia_pizzeria_webapi.repository.PromoCodeRepository;
 
+@Service
 public class PromoCodeService {
     @Autowired
     private PromoCodeRepository promoCodeRepository;
